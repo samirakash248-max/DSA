@@ -1,26 +1,663 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   DSA Path Design System — Light & Dark Semantic Tokens
+   Uses CSS color-scheme + light-dark() with prefers-color-scheme fallbacks
+   and explicit <meta name="color-scheme"> override reflection.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  /* Raw light & dark palettes — Warm Sand + Deep Sage Teal study theme */
+  --raw-canvas-light: #f7f3eb;
+  --raw-canvas-dark: #12100e;
+
+  --raw-surface-light: #fffdf9;
+  --raw-surface-dark: #1b1815;
+
+  --raw-elevated-light: #efe9dd;
+  --raw-elevated-dark: #24201c;
+
+  --raw-subtle-light: #e4dccf;
+  --raw-subtle-dark: #312b25;
+
+  --raw-ink-light: #1c1917;
+  --raw-ink-dark: #f4efe6;
+
+  --raw-ink-secondary-light: #3f3a36;
+  --raw-ink-secondary-dark: #d6cfc2;
+
+  --raw-ink-muted-light: #57534e;
+  --raw-ink-muted-dark: #a8a095;
+
+  /* Borders meet >= 3:1 non-text contrast for interactive controls */
+  --raw-border-light: #d8cfc0;
+  --raw-border-dark: #38312a;
+
+  --raw-border-strong-light: #78716c;
+  --raw-border-strong-dark: #7c746b;
+
+  --raw-card-shadow-light: 0 1px 3px rgb(28 25 23 / 0.06), 0 1px 2px rgb(28 25 23 / 0.04);
+  --raw-card-shadow-dark: 0 2px 6px rgb(0 0 0 / 0.25);
+
+  /* Primary Deep Sage Teal brand */
+  --raw-brand-light: #0e6f67;
+  --raw-brand-hover-light: #0b5953;
+  --raw-brand-soft-light: #e4f1ed;
+  --raw-brand-ink-light: #ffffff;
+
+  --raw-brand-dark: #2dd4bf;
+  --raw-brand-hover-dark: #5eead4;
+  --raw-brand-soft-dark: #132e2a;
+  --raw-brand-ink-dark: #0c1f1c;
+
+  /* Semantic accents */
+  --raw-success-light: #15803d;
+  --raw-success-soft-light: #e2f5e8;
+  --raw-success-dark: #34d399;
+  --raw-success-soft-dark: #0f2e22;
+
+  --raw-warning-light: #b45309;
+  --raw-warning-soft-light: #fef2d6;
+  --raw-warning-dark: #fbbf24;
+  --raw-warning-soft-dark: #332308;
+
+  --raw-danger-light: #b91c1c;
+  --raw-danger-soft-light: #fde8e8;
+  --raw-danger-dark: #fb7185;
+  --raw-danger-soft-dark: #38151d;
+
+  --raw-code-bg-light: #1a1714;
+  --raw-code-bg-dark: #0e0c0a;
+
+  --raw-scrollbar-track-light: #efe9dd;
+  --raw-scrollbar-track-dark: #1b1815;
+  --raw-scrollbar-thumb-light: #8a8175;
+  --raw-scrollbar-thumb-dark: #5e574e;
+
+  /* Semantic variables (default light, overridden by prefers-color-scheme and light-dark()) */
+  --bg-canvas: var(--raw-canvas-light);
+  --bg-surface: var(--raw-surface-light);
+  --bg-elevated: var(--raw-elevated-light);
+  --bg-subtle: var(--raw-subtle-light);
+
+  --ink-primary: var(--raw-ink-light);
+  --ink-secondary: var(--raw-ink-secondary-light);
+  --ink-muted: var(--raw-ink-muted-light);
+
+  --border-subtle: var(--raw-border-light);
+  --border-strong: var(--raw-border-strong-light);
+  --card-shadow: var(--raw-card-shadow-light);
+
+  --brand-primary: var(--raw-brand-light);
+  --brand-hover: var(--raw-brand-hover-light);
+  --brand-soft: var(--raw-brand-soft-light);
+  --brand-ink: var(--raw-brand-ink-light);
+
+  --success-fg: var(--raw-success-light);
+  --success-soft: var(--raw-success-soft-light);
+  --warning-fg: var(--raw-warning-light);
+  --warning-soft: var(--raw-warning-soft-light);
+  --danger-fg: var(--raw-danger-light);
+  --danger-soft: var(--raw-danger-soft-light);
+
+  --code-bg: var(--raw-code-bg-light);
+  --focus-ring: var(--brand-primary);
+
+  --scrollbar-track: var(--raw-scrollbar-track-light);
+  --scrollbar-thumb: var(--raw-scrollbar-thumb-light);
+
+  /* Fallback for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--raw-canvas-dark);
+    --bg-surface: var(--raw-surface-dark);
+    --bg-elevated: var(--raw-elevated-dark);
+    --bg-subtle: var(--raw-subtle-dark);
+
+    --ink-primary: var(--raw-ink-dark);
+    --ink-secondary: var(--raw-ink-secondary-dark);
+    --ink-muted: var(--raw-ink-muted-dark);
+
+    --border-subtle: var(--raw-border-dark);
+    --border-strong: var(--raw-border-strong-dark);
+    --card-shadow: var(--raw-card-shadow-dark);
+
+    --brand-primary: var(--raw-brand-dark);
+    --brand-hover: var(--raw-brand-hover-dark);
+    --brand-soft: var(--raw-brand-soft-dark);
+    --brand-ink: var(--raw-brand-ink-dark);
+
+    --success-fg: var(--raw-success-dark);
+    --success-soft: var(--raw-success-soft-dark);
+    --warning-fg: var(--raw-warning-dark);
+    --warning-soft: var(--raw-warning-soft-dark);
+    --danger-fg: var(--raw-danger-dark);
+    --danger-soft: var(--raw-danger-soft-dark);
+
+    --code-bg: var(--raw-code-bg-dark);
+    --scrollbar-track: var(--raw-scrollbar-track-dark);
+    --scrollbar-thumb: var(--raw-scrollbar-thumb-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--raw-canvas-light), var(--raw-canvas-dark));
+    --bg-surface: light-dark(var(--raw-surface-light), var(--raw-surface-dark));
+    --bg-elevated: light-dark(var(--raw-elevated-light), var(--raw-elevated-dark));
+    --bg-subtle: light-dark(var(--raw-subtle-light), var(--raw-subtle-dark));
+
+    --ink-primary: light-dark(var(--raw-ink-light), var(--raw-ink-dark));
+    --ink-secondary: light-dark(var(--raw-ink-secondary-light), var(--raw-ink-secondary-dark));
+    --ink-muted: light-dark(var(--raw-ink-muted-light), var(--raw-ink-muted-dark));
+
+    --border-subtle: light-dark(var(--raw-border-light), var(--raw-border-dark));
+    --border-strong: light-dark(var(--raw-border-strong-light), var(--raw-border-strong-dark));
+
+    --brand-primary: light-dark(var(--raw-brand-light), var(--raw-brand-dark));
+    --brand-hover: light-dark(var(--raw-brand-hover-light), var(--raw-brand-hover-dark));
+    --brand-soft: light-dark(var(--raw-brand-soft-light), var(--raw-brand-soft-dark));
+    --brand-ink: light-dark(var(--raw-brand-ink-light), var(--raw-brand-ink-dark));
+
+    --success-fg: light-dark(var(--raw-success-light), var(--raw-success-dark));
+    --success-soft: light-dark(var(--raw-success-soft-light), var(--raw-success-soft-dark));
+    --warning-fg: light-dark(var(--raw-warning-light), var(--raw-warning-dark));
+    --warning-soft: light-dark(var(--raw-warning-soft-light), var(--raw-warning-soft-dark));
+    --danger-fg: light-dark(var(--raw-danger-light), var(--raw-danger-dark));
+    --danger-soft: light-dark(var(--raw-danger-soft-light), var(--raw-danger-soft-dark));
+
+    --code-bg: light-dark(var(--raw-code-bg-light), var(--raw-code-bg-dark));
+    --scrollbar-track: light-dark(var(--raw-scrollbar-track-light), var(--raw-scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--raw-scrollbar-thumb-light), var(--raw-scrollbar-thumb-dark));
+  }
+
+  accent-color: var(--brand-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Reflect explicit <meta name="color-scheme"> override back to CSS :root */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --card-shadow: var(--raw-card-shadow-dark);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --card-shadow: var(--raw-card-shadow-light);
+}
+
+/* Explicit dark/light overrides for browsers lacking light-dark() */
+@supports not (color: light-dark(white, black)) {
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --bg-canvas: var(--raw-canvas-dark);
+    --bg-surface: var(--raw-surface-dark);
+    --bg-elevated: var(--raw-elevated-dark);
+    --bg-subtle: var(--raw-subtle-dark);
+    --ink-primary: var(--raw-ink-dark);
+    --ink-secondary: var(--raw-ink-secondary-dark);
+    --ink-muted: var(--raw-ink-muted-dark);
+    --border-subtle: var(--raw-border-dark);
+    --border-strong: var(--raw-border-strong-dark);
+    --brand-primary: var(--raw-brand-dark);
+    --brand-hover: var(--raw-brand-hover-dark);
+    --brand-soft: var(--raw-brand-soft-dark);
+    --brand-ink: var(--raw-brand-ink-dark);
+    --success-fg: var(--raw-success-dark);
+    --success-soft: var(--raw-success-soft-dark);
+    --warning-fg: var(--raw-warning-dark);
+    --warning-soft: var(--raw-warning-soft-dark);
+    --danger-fg: var(--raw-danger-dark);
+    --danger-soft: var(--raw-danger-soft-dark);
+    --card-shadow: var(--raw-card-shadow-dark);
+    --code-bg: var(--raw-code-bg-dark);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    --bg-canvas: var(--raw-canvas-light);
+    --bg-surface: var(--raw-surface-light);
+    --bg-elevated: var(--raw-elevated-light);
+    --bg-subtle: var(--raw-subtle-light);
+    --ink-primary: var(--raw-ink-light);
+    --ink-secondary: var(--raw-ink-secondary-light);
+    --ink-muted: var(--raw-ink-muted-light);
+    --border-subtle: var(--raw-border-light);
+    --border-strong: var(--raw-border-strong-light);
+    --brand-primary: var(--raw-brand-light);
+    --brand-hover: var(--raw-brand-hover-light);
+    --brand-soft: var(--raw-brand-soft-light);
+    --brand-ink: var(--raw-brand-ink-light);
+    --success-fg: var(--raw-success-light);
+    --success-soft: var(--raw-success-soft-light);
+    --warning-fg: var(--raw-warning-light);
+    --warning-soft: var(--raw-warning-soft-light);
+    --danger-fg: var(--raw-danger-light);
+    --danger-soft: var(--raw-danger-soft-light);
+    --card-shadow: var(--raw-card-shadow-light);
+    --code-bg: var(--raw-code-bg-light);
   }
 }
 
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-success: var(--success-fg);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning-fg);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger-fg);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-sans-loaded), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display-loaded), var(--font-sans-loaded), system-ui, sans-serif;
+  --font-mono: var(--font-mono-loaded), ui-monospace, SFMono-Regular, monospace;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  text-align: start;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+@layer components {
+  .dsa-prose {
+    max-inline-size: 68ch;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .dsa-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--card-shadow);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+}
+
+:target,
+[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Focus indicators */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Canonical visually-hidden utility (keeps focusable skip links visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--brand-primary);
+  color: var(--brand-ink);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgb(18 16 14 / 0.25);
+}
+
+/* Theme toggle indicator visibility without JS flash */
+.theme-indicator-dark {
+  display: none;
+}
+.theme-indicator-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  & .theme-indicator-dark {
+    display: inline-flex;
+  }
+  & .theme-indicator-light {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    & .theme-indicator-dark {
+      display: inline-flex;
+    }
+    & .theme-indicator-light {
+      display: none;
+    }
+  }
+}
+
+/* Component-specific forced dark theme for code snippets */
+.code-surface {
+  color-scheme: dark;
+  background-color: var(--code-bg);
+  color: #f4efe6;
+  accent-color: var(--raw-brand-dark);
+}
+
+/* Native Modal <dialog> standards & scroll lock containment */
+dialog.dsa-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  max-inline-size: min(92dvw, 42rem);
+  inline-size: 100%;
+  max-block-size: min(90dvh, 48rem);
+  box-shadow: 0 24px 48px rgb(18 16 14 / 0.35);
+}
+
+dialog.dsa-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.dsa-drawer {
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  margin: 0;
+  inline-size: min(21rem, 86dvw);
+  max-inline-size: 100dvw;
+  block-size: 100svh;
+  max-block-size: 100svh;
+  border-radius: 0 1rem 1rem 0;
+  border-inline-start: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.dsa-drawer[open] {
+    animation: dsa-drawer-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes dsa-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+dialog.dsa-dialog::backdrop {
+  background-color: rgb(18 16 14 / 0.65);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible Form Validation (:user-invalid + fallback) */
+@layer components {
+  .dsa-input {
+    font: inherit;
+    font-size: max(1rem, 1em);
+    min-block-size: 2.75rem;
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 0.625rem;
+    padding: 0.55rem 0.85rem;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  select.dsa-input {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-inline-end: 2rem;
+  }
+}
+
+.dsa-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger-fg);
+  background-color: var(--danger-soft);
+}
+
+.dsa-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--success-fg);
+}
+
+.dsa-error-msg {
+  display: none;
+  color: var(--danger-fg);
+  font-size: 0.875rem;
+  margin-block-start: 0.3rem;
+}
+
+.dsa-input:is(:user-invalid, .user-invalid-fallback) ~ .dsa-error-msg,
+.dsa-field:has(.dsa-input:is(:user-invalid, .user-invalid-fallback)) .dsa-error-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+/* Responsive & Sortable Data Table */
+.dsa-table-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+  background-color: var(--bg-surface);
+}
+
+.dsa-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+
+.dsa-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.dsa-table th:first-child,
+.dsa-table td:first-child {
+  inline-size: 3rem;
+  text-align: center;
+}
+
+.dsa-table th:not(:has(> button)) {
+  padding: 0.65rem 0.6rem;
+}
+
+.dsa-table th:has(> button) {
+  padding: 0;
+}
+
+.dsa-table th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.65rem 0.6rem;
+  font: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.dsa-table th > button:hover {
+  color: var(--ink-primary);
+  background-color: var(--bg-subtle);
+}
+
+.dsa-table th[aria-sort] > button {
+  color: var(--brand-primary);
+}
+
+.dsa-table tbody td,
+.dsa-table tbody th {
+  padding: 0.7rem 0.6rem;
+  border-block-end: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.dsa-table tbody tr:last-child td,
+.dsa-table tbody tr:last-child th {
+  border-block-end: 0;
+}
+
+.dsa-table tbody tr:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* Container query stacked card view for narrow viewports */
+@container (width < 640px) {
+  .dsa-table,
+  .dsa-table thead,
+  .dsa-table tbody,
+  .dsa-table tr,
+  .dsa-table th,
+  .dsa-table td {
+    display: block;
+  }
+
+  .dsa-table thead {
+    display: none;
+  }
+
+  .dsa-table tbody tr {
+    margin-block-end: 0.75rem;
+    padding: 0.875rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    background-color: var(--bg-surface);
+  }
+
+  .dsa-table th:first-child,
+  .dsa-table td:first-child {
+    inline-size: auto;
+    text-align: start;
+  }
+
+  .dsa-table tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .dsa-table tbody td,
+  .dsa-table tbody th {
+    padding: 0.35rem 0;
+    border-block-end: 0;
+  }
+
+  .dsa-table tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+  }
+}
+
+/* Clickable Roadmap Node Cards (stretched-link pattern) */
+.dsa-node-card {
+  position: relative;
+  box-shadow: var(--card-shadow);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dsa-node-card {
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+}
+
+.dsa-node-card a.dsa-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.dsa-node-card a.dsa-card-link:focus-visible {
+  outline: none;
+}
+
+.dsa-node-card:has(a.dsa-card-link:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.dsa-node-card:has(a.dsa-card-link:hover) {
+  border-color: var(--brand-primary);
+}
+
+.dsa-node-card a:not(.dsa-card-link),
+.dsa-node-card button {
+  position: relative;
+  z-index: 1;
+}
+
+/* Windows Forced Colors (High Contrast Mode) support */
+@media (forced-colors: active) {
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+  }
+  .dsa-nav-active {
+    border: 2px solid Highlight;
+  }
+  dialog.dsa-dialog {
+    border: 2px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
