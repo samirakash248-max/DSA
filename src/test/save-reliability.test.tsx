@@ -806,7 +806,7 @@ describe("Save reliability: UI error alerts, retries, and Java-only language ava
 
     fireEvent.click(screen.getByRole("button", { name: /^Retry$/i }));
     await waitFor(() => {
-      expect(screen.getByText("1/171 completed")).toBeInTheDocument();
+      expect(screen.getByText("1/218 completed")).toBeInTheDocument();
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
     fireEvent.change(screen.getByLabelText("Completion status"), {

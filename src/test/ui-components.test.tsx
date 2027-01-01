@@ -368,9 +368,9 @@ describe("DSA Path UI components", () => {
         )
       );
 
-      // Filter by status = incomplete works cleanly
+      // Filter by status = incomplete works cleanly (fundamentals now has 9 questions)
       fireEvent.change(statusSelect, { target: { value: "incomplete" } });
-      expect(screen.getByText(/Showing 6 of 171 problems/i)).toBeInTheDocument();
+      expect(screen.getByText(/Showing 9 of 218 problems/i)).toBeInTheDocument();
 
       // Once all concepts are marked understood, Study concept links disappear
       const understoodPayload: RoadmapPayload = {

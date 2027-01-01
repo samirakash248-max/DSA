@@ -1,6 +1,6 @@
 # DSA Path
 
-**DSA Path** is a full-stack learning platform that guides learners systematically through Data Structures and Algorithms—pairing intuition-first concept guides with a sequenced queue of **171 curated LeetCode problems** across **19 structured roadmap topics** and **32 core Java concept lessons**.
+**DSA Path** is a full-stack learning platform that guides learners systematically through Data Structures and Algorithms—pairing intuition-first concept guides with a sequenced queue of **218 curated LeetCode problems** across **19 structured roadmap topics** and **32 core Java concept lessons**.
 
 ## Tech Stack
 
@@ -15,7 +15,7 @@
 1. **Dashboard** (`/dashboard`) — Immediate "Continue Learning" next-step hero, 5-step guided study loop, streak & goal tracking, active topic focus, review queue, bookmarks, and recent study feed.
 2. **DSA Roadmap** (`/roadmap` & `/roadmap/[slug]`) — 19 clickable topic nodes (`Fundamentals` through `Tries`, `Bit Manipulation`, and `Segment/Fenwick Trees`) with prerequisites, subtopics, estimated study pacing, statuses (`Not Started`, `In Progress`, `Completed`), and personalized next-topic highlighting.
 3. **Concepts Library** (`/concepts`, `/concepts/[slug]`) — 32 beginner-friendly Java lessons featuring intuition, step-by-step walkthroughs, visual diagrams, worked examples, `javac -Xlint:all -Werror`-verified Java code examples (other languages without authored examples are disabled until added), common mistakes, LeetCode cues, bookmarks, personal notes, and **Mark as understood** status tracking.
-4. **Recommended Questions** (`/questions`) — Filterable, sortable library of **171 real LeetCode problems** (66 Easy / 88 Medium / 17 Hard) prioritized after concepts are understood, with aligned completion checkboxes, bookmarks, revision queue flags, notes, beginner hints, and direct LeetCode external links.
+4. **Recommended Questions** (`/questions`) — Filterable, sortable library of **218 real LeetCode problems** (72 Easy / 123 Medium / 23 Hard) prioritized after concepts are understood, with aligned completion checkboxes, bookmarks, revision queue flags, notes, beginner hints, and direct LeetCode external links.
 5. **My Progress** (`/progress`) — Difficulty breakdown (Easy/Medium/Hard), 7-day study bar chart, 10-week activity grid, topic-level completion breakdown, bookmarks, and revision queue.
 6. **Onboarding & Settings** (`/onboarding`, `/settings`) — Experience-level onboarding wizard (`beginner`, `intermediate`, `interview_prep`), daily goal & language settings, 3-state theme switcher (`System`, `Light`, `Dark`), password update, and progress reset (`RESET` confirmation).
 7. **Optional AI DSA Tutor** (`POST /api/tutor`, embedded on Concept lessons and LeetCode Practice dialogs) — Concise, beginner-friendly explanations (`Explain this concept simply`, `Give me a small example`, `Give me a hint`, `Explain my approach`, `Help me understand time complexity`, `Generate a short practice quiz`), progressive 3-level hints by default on LeetCode questions before an explicit opt-in full explanation, per-user rate limits, and 100% full app usability without any AI key configured.
@@ -62,7 +62,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 ### 3. Database Migrations (Supabase PostgreSQL)
 
-Apply all 12 SQL migrations in exact filename order inside the **Supabase Dashboard → SQL Editor** or via the Supabase CLI:
+Apply all 13 SQL migrations in exact filename order inside the **Supabase Dashboard → SQL Editor** or via the Supabase CLI:
 
 ```bash
 npx supabase login
@@ -84,10 +84,11 @@ Migration sequence in `supabase/migrations/`:
 10. `20261219000010_switch_curriculum_to_java.sql` — Switches `profiles.preferred_language` default to `'java'` and updates all 26 concept lessons plus affected question hints to Java idioms and compile-verified Java code templates.
 11. `20261219000011_security_hardening.sql` — Blocks `profiles.role` escalation on both `INSERT` and `UPDATE`, enforces `role = 'learner'` in the `profiles` insert RLS policy, pins `search_path = public` on trigger functions, and revokes `anon`/`public` execute access on `public.is_admin()`.
 12. `20261220000012_atomic_saves_and_expanded_curriculum.sql` — Adds `SECURITY INVOKER` transactional RPCs (`public.save_concept_progress`, `public.save_question_progress`), splits/adds 6 focused Java lessons (26 → 32, preserving all existing slugs and progress), updates question-to-concept primary links, and adds 5 Hard Trees/DP problems (`#124`, `#297`, `#115`, `#188`, `#312`; 166 → 171).
+13. `20270101000013_expand_questions_218.sql` — Adds 47 verified LeetCode problems (6 Easy, 35 Medium, 6 Hard; 171 → 218), balancing all 32 concept lessons including a Medium foundational Fenwick Tree starter (`#1395`), Segment Trees (`#729`, `#699`), MST (`#1579`, `#1489`), and advanced shortest paths (`#1462`, `#1976`).
 
 ### 4. Seed Data Instructions
 
-- Running migrations `01`–`12` automatically populates all 19 topics, 32 Java concept lessons, 171 LeetCode questions, and `question_concepts` mappings.
+- Running migrations `01`–`13` automatically populates all 19 topics, 32 Java concept lessons, 218 LeetCode questions, and `question_concepts` mappings.
 - If you ever reset or inspect the database standalone, you can execute the idempotent full snapshot [`supabase/seed.sql`](supabase/seed.sql) via the **Supabase SQL Editor** or CLI (`psql "$DATABASE_URL" -f supabase/seed.sql` or `npx supabase db reset` on a local Postgres instance).
 
 ### 5. Authentication Redirect Configuration (Supabase Dashboard)
@@ -125,7 +126,7 @@ npm run start      # Serve production build locally
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `NEXT_PUBLIC_SITE_URL` (`https://<your-production-domain>`)
    - Optional server-only AI Tutor keys: `GEMINI_API_KEY` or `OPENAI_API_KEY`, plus optional `DSA_TUTOR_PROVIDER`, `DSA_TUTOR_MODEL`, `DSA_TUTOR_RATE_LIMIT_MAX`, and `DSA_TUTOR_RATE_LIMIT_WINDOW_MINUTES`.
-4. Apply all migrations in `supabase/migrations/` (`01`–`12`) against your production Supabase project.
+4. Apply all migrations in `supabase/migrations/` (`01`–`13`) against your production Supabase project.
 5. Configure Supabase **Authentication → URL Configuration** (`Site URL` + `Redirect URLs` pointing to `https://<your-production-domain>/auth/callback`).
 6. Deploy from Vercel and smoke-test `/api/health`, `/auth/signup`, email verification, `/onboarding`, progress saving across refresh/re-login, and `/auth/reset-password`.
 
@@ -144,7 +145,7 @@ npm run start      # Serve production build locally
 - **Curriculum, Lesson & Link Integrity (`src/test/curriculum.test.ts` + `javac` validation)**:
   - Verified all 19 sequential roadmap topics (`1..19`) and valid prerequisite DAG ordering.
   - Verified all 32 Java concept lessons contain complete educational content (zero placeholder text) and compile cleanly under `javac -Xlint:all -Werror`.
-  - Verified all 171 LeetCode problems (66 Easy / 88 Medium / 17 Hard) have unique numbers, unique canonical `https://leetcode.com/problems/<slug>/` links, no duplicates, and 100% parity with `supabase/seed.sql`.
+  - Verified all 218 LeetCode problems (72 Easy / 123 Medium / 23 Hard) have unique numbers, unique canonical `https://leetcode.com/problems/<slug>/` links, no duplicates, foundational starters on all 32/32 concept lessons, and 100% parity with `supabase/seed.sql`.
 - **Save Reliability, Atomic RPCs & Retry (`src/test/save-reliability.test.tsx`)**:
   - Verified `updateConceptProgress` and `updateQuestionProgress` invoke the migration `012` RPCs (`save_concept_progress`, `save_question_progress`) with exact parameters (including `p_has_confidence` / `p_has_solution_language`), map SQL errors (`28000` → `401`, `P0002`/`22P02` → `404`, others → `500`), prevent streak-sync failures from asking users to retry an already-committed save, and verified UI error alerts + `Retry` / `Retry Save` buttons (including non-JSON `500`/`502` responses) preserve unsaved drafts and succeed on retry.
 - **12-Step User Journey & Multi-User Isolation (`src/test/user-journey-and-isolation.test.ts`)**:
@@ -154,7 +155,6 @@ npm run start      # Serve production build locally
 
 ### Remaining Limitations & Hosted Environment Checks Needed Post-Deploy
 - **Live Hosted Supabase Roundtrips**: Live Supabase project credentials (`.env.local`) and hosted PostgreSQL/SMTP services are not configured in this local workspace. End-to-end verification against a live Supabase instance—specifically real email delivery for verification/resends (`auth.signUp` / `auth.resend`), email password recovery (`auth.resetPasswordForEmail`), native PostgreSQL RLS policy evaluation across two real Auth users, and live execution of the migration `012` SQL RPCs (`save_concept_progress`, `save_question_progress`)—must be executed after connecting your live Supabase project and Vercel deployment.
-- **Fenwick Tree Starter Difficulty**: The standalone `Fenwick Trees (BIT) & Dynamic Prefix Sums` lesson currently maps only Hard `#315 Count of Smaller Numbers After Self` as its primary question (while Medium `#307 Range Sum Query - Mutable` is linked to `Segment Trees for Range Queries`, though solvable with either).
 - **LeetCode URL Reachability**: `leetcode.com` URLs are format-validated canonically and spot-checked via search references rather than directly HTTP-probed (due to anti-bot gates).
 - **Manual LeetCode Completion Tracking**: As designed, DSA Path intentionally relies on explicit manual completion checkboxes, confidence ratings, and practice notes rather than claiming to scrape or auto-detect submissions from `leetcode.com`.
 - **Responsive Table Scroll on Narrow Tablet Viewports (`~860px`)**: Wide desktop table columns on `/questions` switch into horizontal container scrolling (`tabIndex="0"`) at intermediate widths before stacking into cards below `640px`.

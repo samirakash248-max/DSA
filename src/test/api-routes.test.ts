@@ -87,8 +87,8 @@ describe("Next.js Server API Routes", () => {
     );
     const json = await res.json();
     expect(res.status).toBe(200);
-    expect(json.summary.total).toBe(171);
-    expect(json.questions).toHaveLength(17);
+    expect(json.summary.total).toBe(218);
+    expect(json.questions).toHaveLength(23);
     expect(
       json.questions.every((q: { difficulty: string }) => q.difficulty === "hard")
     ).toBe(true);

@@ -76,9 +76,9 @@ describe("DSA Path 19-topic curriculum integrity", () => {
     expect(coveredStages.size).toBe(19);
   });
 
-  it("contains at least 150 (171) unique real LeetCode questions across all 19 topics & 32 concepts with valid links", () => {
+  it("contains at least 150 (218) unique real LeetCode questions across all 19 topics & 32 concepts with valid links", () => {
     expect(SEED_QUESTIONS.length).toBeGreaterThanOrEqual(150);
-    expect(SEED_QUESTIONS).toHaveLength(171);
+    expect(SEED_QUESTIONS).toHaveLength(218);
     const stageSlugs = new Set(SEED_STAGES.map((s) => s.slug));
     const conceptSlugs = new Set(SEED_CONCEPTS.map((c) => c.slug));
     const seenSlugs = new Set<string>();
@@ -113,8 +113,8 @@ describe("DSA Path 19-topic curriculum integrity", () => {
 
     expect(coveredStages.size).toBe(19);
     expect(coveredConcepts.size).toBe(32);
-    // 31 of 32 concepts have Easy/Medium foundational starters; Fenwick Tree currently only links Hard #315 directly
-    expect(foundationalConcepts.size).toBe(31);
+    // All 32 concepts (including Fenwick Tree via Medium #1395) have a foundational starter
+    expect(foundationalConcepts.size).toBe(32);
   });
 
   it("validates educational completeness, LeetCode URL canonical format, seed.sql parity, and strict RLS/atomic migrations", () => {
@@ -187,5 +187,16 @@ describe("DSA Path 19-topic curriculum integrity", () => {
     expect(atomicMigration).toContain("security invoker");
     expect(atomicMigration).toContain("binary-tree-maximum-path-sum");
     expect(atomicMigration).toContain("burst-balloons");
+
+    const expansionMigration = fs.readFileSync(
+      path.resolve(
+        process.cwd(),
+        "supabase/migrations/20270101000013_expand_questions_218.sql"
+      ),
+      "utf8"
+    );
+    expect(expansionMigration).toContain("count-number-of-teams");
+    expect(expansionMigration).toContain("reverse-pairs");
+    expect(expansionMigration).toContain("number-of-ways-to-arrive-at-destination");
   });
 });
